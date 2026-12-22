@@ -35,7 +35,7 @@ Windows 下也可以一键启动：
 | `stop.bat` | 停止正在运行的服务（释放 3000 端口） |
 | `kill_silent.bat` | 静默结束占用 3000 端口的进程（由 `run_hidden.vbs` 调用） |
 
-> `run_hidden.vbs` 里写的是绝对路径和随项目附带的 `runtime/node.exe`，如果换了目录或者没有 `runtime/` 目录，需要改成你自己机器上的路径，或者直接用 `node server.js` 启动。
+> `run_hidden.vbs` 会自动识别自己所在的目录，克隆到任何路径都能直接双击运行（不再依赖写死的绝对路径）。启动时优先使用同目录下的 `runtime/node.exe`（如果存在），否则使用系统 PATH 中的 `node`，因此需要 Node.js 18+。
 
 ## 配置 AI 翻译
 

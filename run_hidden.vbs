@@ -1,19 +1,34 @@
-' Warm Diary - fastest one-click launcher (no window)
-' Total startup time: ~1.2s
+' 暖日日记 - 一键启动（无黑窗）
+' 自动识别脚本所在目录，克隆到任何路径都能直接双击运行
+Option Explicit
+
+Dim fso, shell, q, dir, nodeExe
+Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
-shell.CurrentDirectory = "d:\trae_projects\diary"
+q = Chr(34)
 
-' 1. Kill old process (silent)
-shell.Run "cmd /c kill_silent.bat", 0, True
+' 1. 用脚本所在目录作为工作目录，避免写死绝对路径
+dir = fso.GetParentFolderName(WScript.ScriptFullName)
+shell.CurrentDirectory = dir
 
-' 2. Wait for port release (200ms)
+' 2. 优先使用随项目附带的 node，没有则用系统 PATH 里的 node
+If fso.FileExists(dir & "\runtime\node.exe") Then
+    nodeExe = dir & "\runtime\node.exe"
+Else
+    nodeExe = "node"
+End If
+
+' 3. 先关掉旧进程（静默），避免端口被占用
+If fso.FileExists(dir & "\kill_silent.bat") Then
+    shell.Run "cmd /c kill_silent.bat", 0, True
+End If
+
+' 4. 等待端口释放
 WScript.Sleep 200
 
-' 3. Start Node.js service hidden
-shell.Run """d:\trae_projects\diary\runtime\node.exe"" server.js", 0, False
+' 5. 后台启动 Node 服务（隐藏窗口）
+shell.Run q & nodeExe & q & " " & q & dir & "\server.js" & q, 0, False
 
-' 4. Wait for Node.js ready (400ms - covers V8 init + HTTP server start)
+' 6. 等待服务就绪后打开浏览器
 WScript.Sleep 400
-
-' 5. Open browser
 shell.Run "http://localhost:3000", 1, False
