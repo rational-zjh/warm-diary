@@ -1,0 +1,19 @@
+# ===== 本地数据：私人日记 + AI 密钥，绝对不要上传 =====
+data/
+
+# ===== 运行时与依赖 =====
+node_modules/
+runtime/
+
+# ===== 工具/构建产物 =====
+.archify/
+.trae-html-share-packages/
+.screenshots/
+.vscode/
+.trae/
+*.zip
+
+# ===== 系统与临时文件 =====
+Thumbs.db
+desktop.ini
+*.log

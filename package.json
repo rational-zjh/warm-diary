@@ -1,0 +1,11 @@
+{
+  "name": "warm-diary",
+  "version": "1.0.0",
+  "description": "暖日日记 - 本地运行的中英日记软件",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
